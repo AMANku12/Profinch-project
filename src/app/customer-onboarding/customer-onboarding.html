@@ -1,0 +1,382 @@
+<div class="customer-onboarding">
+  <div class="form-page-header">
+    <h2>Customer Onboarding</h2>
+    <p>Please fill in all the required details below to complete your profile.</p>
+  </div>
+
+  <div class="customer-form">
+    <form [formGroup]="customerForm" (ngSubmit)="submit()">
+
+      <!-- BASIC DETAILS -->
+      <div class="section-header">
+        <span class="section-tag">01</span>
+        <div>
+          <h4>Basic Details</h4>
+          <p class="section-desc">Personal information and identification</p>
+        </div>
+      </div>
+
+      <!-- ROW 1: Title | First Name | Middle Name | Last Name -->
+      <mat-grid-list cols="4" rowHeight="88px" gutterSize="20px">
+
+        <mat-grid-tile [colspan]="1">
+          <mat-form-field class="title-field" appearance="outline">
+            <mat-label>Title</mat-label>
+            <mat-select formControlName="title">
+              @for (t of titles; track t) {
+                <mat-option [value]="t">{{ t }}</mat-option>
+              }
+            </mat-select>
+            @if (title?.invalid && title?.touched) {
+              <mat-error>Title is required.</mat-error>
+            }
+          </mat-form-field>
+        </mat-grid-tile>
+
+        <mat-grid-tile>
+          <mat-form-field class="full-width" appearance="outline">
+            <mat-label>First Name</mat-label>
+            <input matInput placeholder="Enter first name" formControlName="firstName" />
+            @if (firstName?.invalid && firstName?.touched) {
+              @if (firstName?.hasError('required')) {
+                <mat-error>First name is required.</mat-error>
+              }
+              @if (firstName?.hasError('minlength') || firstName?.hasError('maxlength')) {
+                <mat-error>Must be between 2 and 30 characters.</mat-error>
+              }
+              @if (firstName?.hasError('pattern')) {
+                <mat-error>Letters and spaces only.</mat-error>
+              }
+            }
+          </mat-form-field>
+        </mat-grid-tile>
+
+        <mat-grid-tile>
+          <mat-form-field class="full-width" appearance="outline">
+            <mat-label>Middle Name</mat-label>
+            <input matInput placeholder="Enter middle name" formControlName="middleName" />
+            @if (middleName?.invalid && middleName?.touched) {
+              @if (middleName?.hasError('minlength') || middleName?.hasError('maxlength')) {
+                <mat-error>Must be between 2 and 30 characters.</mat-error>
+              }
+              @if (middleName?.hasError('pattern')) {
+                <mat-error>Letters and spaces only.</mat-error>
+              }
+            }
+          </mat-form-field>
+        </mat-grid-tile>
+
+        <mat-grid-tile>
+          <mat-form-field class="full-width" appearance="outline">
+            <mat-label>Last Name</mat-label>
+            <input matInput placeholder="Enter last name" formControlName="lastName" />
+            @if (lastName?.invalid && lastName?.touched) {
+              @if (lastName?.hasError('required')) {
+                <mat-error>Last name is required.</mat-error>
+              }
+              @if (lastName?.hasError('minlength') || lastName?.hasError('maxlength')) {
+                <mat-error>Must be between 2 and 30 characters.</mat-error>
+              }
+              @if (lastName?.hasError('pattern')) {
+                <mat-error>Letters and spaces only.</mat-error>
+              }
+            }
+          </mat-form-field>
+        </mat-grid-tile>
+
+      </mat-grid-list>
+
+      <!-- FULL NAME DISPLAY -->
+      <div class="full-name-display">
+        <span class="label">Full Name:</span>
+        <span class="value">{{ fullName }}</span>
+      </div>
+
+      <!-- ROW 2: Gender | Father's Name | Mother's Name -->
+      <mat-grid-list cols="5" rowHeight="88px" gutterSize="20px">
+
+        <mat-grid-tile [colspan]="1">
+          <mat-form-field class="full-width" appearance="outline">
+            <mat-label>Gender</mat-label>
+            <mat-select formControlName="gender">
+              @for (g of genders; track g) {
+                <mat-option [value]="g">{{ g }}</mat-option>
+              }
+            </mat-select>
+            @if (gender?.invalid && gender?.touched) {
+              <mat-error>Gender is required.</mat-error>
+            }
+          </mat-form-field>
+        </mat-grid-tile>
+
+        <mat-grid-tile [colspan]="2">
+          <mat-form-field class="full-width" appearance="outline">
+            <mat-label>Father's Name</mat-label>
+            <input matInput placeholder="Enter father's name" formControlName="father_name" />
+            @if (father_name?.invalid && father_name?.touched) {
+              @if (father_name?.hasError('required')) {
+                <mat-error>Father's name is required.</mat-error>
+              }
+              @if (father_name?.hasError('minlength') || father_name?.hasError('maxlength')) {
+                <mat-error>Must be between 2 and 30 characters.</mat-error>
+              }
+              @if (father_name?.hasError('pattern')) {
+                <mat-error>Letters and spaces only.</mat-error>
+              }
+            }
+          </mat-form-field>
+        </mat-grid-tile>
+
+        <mat-grid-tile [colspan]="2">
+          <mat-form-field class="full-width" appearance="outline">
+            <mat-label>Mother's Name</mat-label>
+            <input matInput placeholder="Enter mother's name" formControlName="mother_name" />
+            @if (mother_name?.invalid && mother_name?.touched) {
+              @if (mother_name?.hasError('required')) {
+                <mat-error>Mother's name is required.</mat-error>
+              }
+              @if (mother_name?.hasError('minlength') || mother_name?.hasError('maxlength')) {
+                <mat-error>Must be between 2 and 30 characters.</mat-error>
+              }
+              @if (mother_name?.hasError('pattern')) {
+                <mat-error>Letters and spaces only.</mat-error>
+              }
+            }
+          </mat-form-field>
+        </mat-grid-tile>
+
+      </mat-grid-list>
+
+      <!-- ROW 3: Date of Birth | Minor -->
+      <mat-grid-list cols="3" rowHeight="88px" gutterSize="20px">
+
+        <mat-grid-tile>
+          <mat-form-field class="full-width" appearance="outline">
+            <mat-label>Date of Birth</mat-label>
+            <input matInput [matDatepicker]="picker" formControlName="dob" [max]="today" />
+            <mat-hint>MM/DD/YYYY</mat-hint>
+            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+            @if (dob?.invalid && dob?.touched) {
+              <mat-error>Date of birth is required.</mat-error>
+            }
+          </mat-form-field>
+        </mat-grid-tile>
+
+        <mat-grid-tile>
+          <mat-checkbox [disabled]="true" [checked]="is_minor">Minor</mat-checkbox>
+        </mat-grid-tile>
+
+      </mat-grid-list>
+
+      <!-- ADDRESS SECTION -->
+      <div class="section-header">
+        <span class="section-tag">02</span>
+        <div>
+          <h4>Address</h4>
+          <p class="section-desc">Current residential address</p>
+        </div>
+      </div>
+
+      <div formGroupName="address">
+        <mat-grid-list cols="3" rowHeight="88px" gutterSize="20px">
+
+          <mat-grid-tile>
+            <mat-form-field class="full-width" appearance="outline">
+              <mat-label>Building</mat-label>
+              <input matInput placeholder="Enter building name" formControlName="building" />
+              @if (building?.invalid && building?.touched) {
+                @if (building?.hasError('required')) {
+                  <mat-error>Building name is required.</mat-error>
+                }
+                @if (building?.hasError('pattern')) {
+                  <mat-error>Letters, numbers and spaces only.</mat-error>
+                }
+              }
+            </mat-form-field>
+          </mat-grid-tile>
+
+          <mat-grid-tile>
+            <mat-form-field class="full-width" appearance="outline">
+              <mat-label>Area</mat-label>
+              <input matInput placeholder="Enter area" formControlName="area" />
+              @if (area?.invalid && area?.touched) {
+                @if (area?.hasError('required')) {
+                  <mat-error>Area is required.</mat-error>
+                }
+                @if (area?.hasError('pattern')) {
+                  <mat-error>Letters, numbers and spaces only.</mat-error>
+                }
+              }
+            </mat-form-field>
+          </mat-grid-tile>
+
+          <mat-grid-tile>
+            <mat-form-field class="full-width" appearance="outline">
+              <mat-label>City</mat-label>
+              <input matInput placeholder="Enter city" formControlName="city" />
+              @if (city?.invalid && city?.touched) {
+                @if (city?.hasError('required')) {
+                  <mat-error>City is required.</mat-error>
+                }
+                @if (city?.hasError('pattern')) {
+                  <mat-error>Letters and spaces only.</mat-error>
+                }
+              }
+            </mat-form-field>
+          </mat-grid-tile>
+
+          <mat-grid-tile>
+            <mat-form-field class="full-width" appearance="outline">
+              <mat-label>State</mat-label>
+              <input matInput placeholder="Enter state" formControlName="state" />
+              @if (state?.invalid && state?.touched) {
+                @if (state?.hasError('required')) {
+                  <mat-error>State is required.</mat-error>
+                }
+                @if (state?.hasError('pattern')) {
+                  <mat-error>Letters and spaces only.</mat-error>
+                }
+              }
+            </mat-form-field>
+          </mat-grid-tile>
+
+          <mat-grid-tile>
+            <mat-form-field class="full-width" appearance="outline">
+              <mat-label>Country</mat-label>
+              <input matInput placeholder="Enter country" formControlName="country" />
+              @if (country?.invalid && country?.touched) {
+                @if (country?.hasError('required')) {
+                  <mat-error>Country is required.</mat-error>
+                }
+                @if (country?.hasError('pattern')) {
+                  <mat-error>Letters and spaces only.</mat-error>
+                }
+              }
+            </mat-form-field>
+          </mat-grid-tile>
+
+          <mat-grid-tile>
+            <mat-form-field class="full-width" appearance="outline">
+              <mat-label>Pincode</mat-label>
+              <input matInput placeholder="Enter pincode" formControlName="pincode" />
+              @if (pincode?.invalid && pincode?.touched) {
+                @if (pincode?.hasError('required')) {
+                  <mat-error>Pincode is required.</mat-error>
+                }
+                @if (pincode?.hasError('pattern')) {
+                  <mat-error>Must be exactly 6 digits.</mat-error>
+                }
+              }
+            </mat-form-field>
+          </mat-grid-tile>
+
+        </mat-grid-list>
+      </div>
+
+      <!-- CONTACT DETAILS -->
+      <div class="section-header">
+        <span class="section-tag">03</span>
+        <div>
+          <h4>Contact Details</h4>
+          <p class="section-desc">Email, phone and government ID</p>
+        </div>
+      </div>
+
+      <!-- ROW 4: Email | Phone Code | Phone -->
+      <mat-grid-list cols="5" rowHeight="88px" gutterSize="20px">
+
+        <mat-grid-tile [colspan]="2">
+          <mat-form-field class="full-width" appearance="outline">
+            <mat-label>Email</mat-label>
+            <input matInput placeholder="Enter email" formControlName="email" />
+            @if (email?.invalid && email?.touched) {
+              @if (email?.hasError('required')) {
+                <mat-error>Email is required.</mat-error>
+              }
+              @if (email?.hasError('email')) {
+                <mat-error>Please enter a valid email address.</mat-error>
+              }
+            }
+          </mat-form-field>
+        </mat-grid-tile>
+
+        <mat-grid-tile [colspan]="1">
+          <mat-form-field class="phone-code-field" appearance="outline">
+            <mat-label>Code</mat-label>
+            <mat-select formControlName="phone_code" [disabled]="phone_code?.value !== '+91'">
+              @for (code of phone_codes; track code) {
+                <mat-option [value]="code">{{ code }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </mat-grid-tile>
+
+        <mat-grid-tile [colspan]="2">
+          <mat-form-field class="full-width" appearance="outline">
+            <mat-label>Phone</mat-label>
+            <input matInput placeholder="Enter phone number" formControlName="phone" />
+            @if (phone?.invalid && phone?.touched) {
+              @if (phone?.hasError('required')) {
+                <mat-error>Phone number is required.</mat-error>
+              }
+              @if (phone?.hasError('pattern')) {
+                <mat-error>Must be 10 numeric characters.</mat-error>
+              }
+            }
+          </mat-form-field>
+        </mat-grid-tile>
+
+      </mat-grid-list>
+
+      <!-- ROW 5: ID Type | ID Number -->
+      <mat-grid-list cols="5" rowHeight="88px" gutterSize="20px">
+
+        <mat-grid-tile [colspan]="1">
+          <mat-form-field class="full-width" appearance="outline">
+            <mat-label>ID Type</mat-label>
+            <mat-select formControlName="id_type">
+              <mat-option value="Aadhar">Aadhar Card</mat-option>
+              <mat-option value="PAN">PAN Card</mat-option>
+              <mat-option value="Passport">Passport</mat-option>
+              <mat-option value="Voter ID">Voter ID</mat-option>
+            </mat-select>
+            @if (id_type?.invalid && id_type?.touched) {
+              <mat-error>ID type is required.</mat-error>
+            }
+          </mat-form-field>
+        </mat-grid-tile>
+
+        <mat-grid-tile [colspan]="2">
+          <mat-form-field class="full-width" appearance="outline">
+            <mat-label>ID Number</mat-label>
+            <input
+              matInput
+              placeholder="Enter ID number"
+              formControlName="id_number"
+              (blur)="id_number_validator($event)"
+              [disabled]="id_type?.invalid || id_type?.value === ''"
+                cursor="not-allowed"
+            />
+            @if (id_number?.invalid && id_number?.touched) {
+              @if (id_number?.hasError('required')) {
+                <mat-error>ID number is required.</mat-error>
+              }
+              @if (id_number?.hasError('invalidId')) {
+                <mat-error>Invalid ID number for the selected ID type.</mat-error>
+              }
+            }
+          </mat-form-field>
+        </mat-grid-tile>
+
+      </mat-grid-list>
+
+      <div class="submit-row">
+        <button matButton="tonal" type="submit" [disabled]="!are_all_fields_validated">
+          Submit Application
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

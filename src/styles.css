@@ -1,1 +1,32 @@
 /* You can add global styles to this file, and also import other style files */
+/* styles.css */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+app-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+app-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;   /* stays above other content */
+}
+
+router-outlet + * {
+  flex: 1;          /* middle content takes all available space */
+}
+
+app-footer {
+  margin-top: auto; /* pushes footer to bottom */
+}

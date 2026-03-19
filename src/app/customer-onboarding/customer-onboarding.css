@@ -1,0 +1,303 @@
+/* =============================================
+   CUSTOMER ONBOARDING — Polished Theme
+   ============================================= */
+
+/* ---- CSS Variables ---- */
+:root {
+  --accent:       #2563eb;        /* blue-600 */
+  --accent-light: #eff6ff;        /* blue-50  */
+  --text-primary: #1e293b;        /* slate-800 */
+  --text-muted:   #94a3b8;        /* slate-400 */
+  --border:       #e2e8f0;        /* slate-200 */
+  --border-focus: #2563eb;
+  --bg-card:      #ffffff;
+  --bg-page:      #f8fafc;        /* slate-50  */
+  --tag-bg:       #eff6ff;
+  --tag-color:    #2563eb;
+  --error:        #ef4444;
+  --radius:       6px;
+}
+
+/* =============================================
+   PAGE WRAPPER
+   ============================================= */
+
+.customer-onboarding {
+  max-width: 1050px;
+  margin: 2.5rem auto;
+  padding: 0;
+  background: var(--bg-page);
+  font-family: 'Roboto', sans-serif;
+}
+
+/* ---- Top header banner ---- */
+.form-page-header {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius) var(--radius) 0 0;
+  padding: 1.75rem 2.5rem 1.5rem;
+  border-bottom: 2px solid var(--accent);
+}
+
+.form-page-header h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 0.3rem;
+  letter-spacing: -0.01em;
+}
+
+.form-page-header p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ---- Form card ---- */
+.customer-form {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 var(--radius) var(--radius);
+  padding: 0 2.5rem 2.5rem;
+}
+
+/* =============================================
+   SECTION HEADERS
+   ============================================= */
+
+.section-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 2rem 0 1rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1.25rem;
+}
+
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--tag-bg);
+  color: var(--tag-color);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.section-header h4 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 0.2rem;
+  letter-spacing: -0.005em;
+}
+
+.section-desc {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* =============================================
+   GRID TILES
+   ============================================= */
+
+mat-grid-tile {
+  overflow: visible !important;
+}
+
+::ng-deep .mat-grid-tile-content {
+  overflow: visible !important;
+  align-items: center !important;
+}
+
+/* Space between row groups */
+.customer-form form > mat-grid-list {
+  margin-bottom: 0.5rem;
+}
+
+/* Default field width */
+mat-grid-tile mat-form-field {
+  width: 92%;
+}
+
+mat-form-field.full-width {
+  width: 92%;
+}
+
+mat-form-field.title-field {
+  width: 70%;
+}
+
+mat-form-field.phone-code-field {
+  width: 80%;
+}
+
+/* =============================================
+   MINOR CHECKBOX
+   ============================================= */
+
+mat-grid-tile mat-checkbox {
+  transform-origin: center left;
+}
+
+::ng-deep mat-grid-tile mat-checkbox .mdc-label {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* =============================================
+   FULL NAME DISPLAY
+   ============================================= */
+
+.full-name-display {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  margin: 1rem 0;
+  background: var(--accent-light);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+}
+
+.full-name-display .label {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.full-name-display .value {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* Resting border */
+::ng-deep .mdc-notched-outline__leading,
+::ng-deep .mdc-notched-outline__notch,
+::ng-deep .mdc-notched-outline__trailing {
+  border-color: var(--border) !important;
+  border-radius: 0 !important;
+}
+
+::ng-deep .mdc-notched-outline__leading {
+  border-radius: var(--radius) 0 0 var(--radius) !important;
+  min-width: 10px !important;
+}
+
+::ng-deep .mdc-notched-outline__trailing {
+  border-radius: 0 var(--radius) var(--radius) 0 !important;
+}
+
+/* Focused border */
+::ng-deep .mdc-text-field--focused .mdc-notched-outline__leading,
+::ng-deep .mdc-text-field--focused .mdc-notched-outline__notch,
+::ng-deep .mdc-text-field--focused .mdc-notched-outline__trailing {
+  border-color: var(--border-focus) !important;
+  border-width: 1.5px !important;
+}
+
+/* Floating label */
+::ng-deep .mdc-floating-label {
+  color: var(--text-muted) !important;
+  font-size: 0.875rem;
+}
+
+/* Focused label colour */
+::ng-deep .mdc-text-field--focused .mdc-floating-label {
+  color: var(--accent) !important;
+}
+
+/* Input text */
+::ng-deep .mat-mdc-input-element {
+  font-size: 0.875rem !important;
+  color: var(--text-primary) !important;
+}
+
+::ng-deep .mat-mdc-select-value-text {
+  font-size: 0.875rem !important;
+  color: var(--text-primary) !important;
+}
+
+/* Subtle background on the field itself */
+::ng-deep .mdc-text-field--outlined {
+  background-color: #fafcff !important;
+  border-radius: var(--radius) !important;
+  transition: background-color 0.15s ease;
+}
+
+::ng-deep .mdc-text-field--outlined:hover {
+  background-color: var(--accent-light) !important;
+}
+
+::ng-deep .mdc-text-field--focused {
+  background-color: var(--accent-light) !important;
+}
+
+/* Error */
+::ng-deep mat-error {
+  font-size: 0.7rem !important;
+  color: var(--error) !important;
+  margin-top: 1px;
+}
+
+/* Hint */
+::ng-deep mat-hint {
+  font-size: 0.7rem !important;
+  color: var(--text-muted) !important;
+}
+
+/* Select arrow */
+::ng-deep .mat-mdc-select-arrow {
+  color: var(--text-muted) !important;
+}
+
+/* Datepicker icon */
+::ng-deep .mat-datepicker-toggle button {
+  color: var(--text-muted) !important;
+}
+
+/* =============================================
+   SUBMIT BUTTON ROW
+   ============================================= */
+
+.submit-row {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--border);
+  margin-top: 1rem;
+}
+
+button[type="submit"] {
+  min-width: 160px;
+  height: 42px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  border-radius: var(--radius);
+  background-color: var(--accent) !important;
+  color: black;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+button[type="submit"]:hover:not(:disabled) {
+  background-color: #1d4ed8 !important;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+  color: black;
+}
+
+button[type="submit"]:disabled {
+  background-color: var(--border) !important;
+  color: black;
+  cursor: not-allowed;
+}

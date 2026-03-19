@@ -1,0 +1,38 @@
+.homepage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 80vh; /* Leaves space for footer */
+  text-align: center;
+}
+
+.content {
+  max-width: 600px;
+  padding: 20px;
+  border: 5px solid #ccc;
+}
+
+
+.welcome-heading {
+  font-size: 2.5rem;
+  color: #333;
+  margin-bottom: 10px;
+  font-weight: 600;
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.welcome-message {
+  font-size: 1.2rem;
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.bottom-start-btn {
+  margin-top: 20px;
+}
+
+.bottom-start-btn button {
+  font-size: 1.1rem;
+  padding: 12px 24px;
+}
